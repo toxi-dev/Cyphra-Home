@@ -1,0 +1,11 @@
+{
+  "edition": "home",
+  "version": "0.8.1",
+  "versionCode": 14,
+  "applicationId": "org.cyphra.browser.home.preview074",
+  "matchingAPK": "Cyphra-Home-0.8.1-14.apk",
+  "matchingAPKSHA256": "c5efeea57c939d546d0bfc14fbb760cb931ec121fafdd07282f065632cb58d4c",
+  "integrationSource": "69017aa",
+  "license": "MPL-2.0",
+  "engineSourceLock": "android/engine-lock.json"
+}
