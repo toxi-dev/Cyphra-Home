@@ -8,7 +8,21 @@ Cyphra Home is the third edition. [Cyphra](https://github.com/toxi-dev/Cyphra) r
 
 Use complete, signed-release packages from [Cyphra Home releases](https://github.com/toxi-dev/Cyphra-Home/releases). Windows packages are named `Cyphra-Home-<version>-win-x64.exe` or `.zip`; Linux packages are `Cyphra-Home-<version>-linux-x64.tar.gz`. Android packages are `Cyphra-Home-<version>-android-universal.apk` and require Android 10 or later.
 
-On Windows, run the installer or extract the whole ZIP and open `Cyphra.exe`. On Linux, extract the whole archive and run `./Cyphra/cyphra` as your desktop user. GTK/NSS libraries, Python 3.9+ and util-linux `flock` are required. Android has its own version schedule and release tags.
+### Linux (one command)
+
+On an x86-64 glibc-based Linux distribution, open a terminal as your regular user and run:
+
+```sh
+curl -fsSLo install-linux.py https://raw.githubusercontent.com/toxi-dev/Cyphra-Home/main/install-linux.py && python3 install-linux.py
+```
+
+The [installer](install-linux.py) downloads the pinned Cyphra Home 0.8.2 archive from GitHub, checks its SHA-256, installs it under your user account and adds Cyphra Home to the desktop app menu. No sudo or distro-specific package manager is required. Requires Python 3.9+, curl, bash, util-linux `flock`, glibc, GTK 3/NSS/ALSA desktop libraries and a desktop session. ARM and musl-only distributions (such as stock Alpine) are not supported by this binary. If a dependency is missing, install it with your distro's package manager first.
+
+Open **Cyphra Home** from your app menu. Use Settings → Updates to upgrade an existing installation. The manual [Linux archive](https://github.com/toxi-dev/Cyphra-Home/releases/download/v0.8.2/Cyphra-Home-0.8.2-linux-x64.tar.gz) remains available.
+
+### Windows and Android
+
+On Windows, run the installer or extract the whole ZIP and open `Cyphra.exe`. Android has its own version schedule and release tags.
 
 Settings → Updates checks the public `toxi-dev/Cyphra-Home` repository without an account. Automatic checks start off. A download must match the Home edition's pinned ECDSA signature, repository, filename, size and SHA-256. Installing a new release preserves your external profile. Home refuses packages from the other editions. The Windows installer does not carry an Authenticode signature; Cyphra's release signature is separate.
 
