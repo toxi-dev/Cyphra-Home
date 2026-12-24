@@ -16,11 +16,11 @@ import tarfile
 import tempfile
 import urllib.request
 
-VERSION = "0.8.2"
+VERSION = "0.8.5"
 REPO = "toxi-dev/Cyphra-Home"
-ASSET = "Cyphra-Home-0.8.2-linux-x64.tar.gz"
-SHA256 = "cf3f88050ed0a3d49c74a307d7812e96628a343ebca05539a55c530d514f3996"
-SIZE = 163665675
+ASSET = "Cyphra-Home-0.8.5-linux-x64.tar.gz"
+SHA256 = "a8f4e79afb7c3007baabd71d8ab5ceeb0d3f901bdb6c8aff7dd8a6bb7e465cb5"
+SIZE = 163665748
 EDITION = "home"
 NAME = "Cyphra Home"
 DESKTOP_FILE = "org.cyphra.home.desktop"
