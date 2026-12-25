@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory(prefix='cyphra-threat-native-') as name:
     time.sleep(6)
     for h,need in [('not-guard-test.invalid',('safe control',)),('guard-test.invalid',('deceptive','phishing','threat blocked')),('sub.guard-test.invalid',('deceptive','phishing','threat blocked'))]:
      url=f'https://{h}:{server.server_port}/probe'
-     subprocess.run(['xdotool','key','ctrl+l'],env=env,check=True);subprocess.run(['xdotool','type',url],env=env,check=True);subprocess.run(['xdotool','key','Return'],env=env,check=True)
+     subprocess.run(['xdotool','mousemove','450','70','click','1','key','ctrl+l','ctrl+a'],env=env,check=True);time.sleep(.4);subprocess.run(['xdotool','type','--clearmodifiers','--delay','35',url],env=env,check=True);time.sleep(.4);subprocess.run(['xdotool','key','Return'],env=env,check=True)
      deadline=time.monotonic()+20
      while True:
       picture=scratch/'screen.png'
