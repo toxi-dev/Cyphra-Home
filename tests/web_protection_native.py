@@ -50,10 +50,24 @@ with tempfile.TemporaryDirectory(prefix='cyphra-threat-native-') as name:
   with (scratch/'process.log').open('wb') as log:
    browser=subprocess.Popen(command,env=env,stdout=log,stderr=subprocess.STDOUT)
    try:
-    time.sleep(6)
+    # Xvfb has no window manager; focus the actual visible browser top-level.
+    deadline=time.monotonic()+35
+    while True:
+     visible=subprocess.run(['xdotool','search','--onlyvisible','--name','Cyphra Home'],env=env,capture_output=True,text=True)
+     windows=visible.stdout.split()
+     if windows:break
+     assert browser.poll() is None and time.monotonic()<deadline,'Home window never became visible'
+     time.sleep(.25)
+    window=windows[-1]
+    subprocess.run(['xdotool','windowfocus','--sync',window],env=env,check=True)
+    time.sleep(2)
     for h,need in [('not-guard-test.invalid',('safe control',)),('guard-test.invalid',('deceptive','phishing','threat blocked')),('sub.guard-test.invalid',('deceptive','phishing','threat blocked'))]:
      url=f'https://{h}:{server.server_port}/probe'
-     subprocess.run(['xdotool','mousemove','450','70','click','1','key','ctrl+l','ctrl+a'],env=env,check=True);time.sleep(.4);subprocess.run(['xdotool','type','--clearmodifiers','--delay','35',url],env=env,check=True);time.sleep(.4);subprocess.run(['xdotool','key','Return'],env=env,check=True)
+     subprocess.run(['xdotool','windowfocus','--sync',window],env=env,check=True)
+     assert subprocess.check_output(['xdotool','getwindowfocus'],env=env,text=True).strip()==window
+     subprocess.run(['xdotool','key','--clearmodifiers','ctrl+l'],env=env,check=True);time.sleep(.5)
+     subprocess.run(['xdotool','type','--clearmodifiers','--delay','35',url],env=env,check=True);time.sleep(.5)
+     subprocess.run(['xdotool','key','--clearmodifiers','Return'],env=env,check=True)
      deadline=time.monotonic()+20
      while True:
       picture=scratch/'screen.png'
@@ -64,6 +78,7 @@ with tempfile.TemporaryDirectory(prefix='cyphra-threat-native-') as name:
       time.sleep(1)
      print('PASS: Home native screenshot',h,text[:260],flush=True)
      proof=root/'artifacts';proof.mkdir(exist_ok=True);shutil.copyfile(picture,proof/('home-'+h+'.png'))
+    assert any(h.startswith('not-guard-test.invalid:') for h in hits),hits
     assert not any(h.startswith('guard-test.invalid:') or h.startswith('sub.guard-test.invalid:') for h in hits),hits
    finally:
     browser.terminate()
